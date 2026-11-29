@@ -24,7 +24,7 @@ namespace streaming_app_Gestion.Categories.Repository
         {
             return await _context.Categories
                 .AsNoTracking()
-                .FirstOrDefaultAsync(c => c.IdCategory == id, ct);
+                .FirstOrDefaultAsync(c => c.categoryId == id, ct);
         }
 
         public async Task AddCategoryAsync(Category category, CancellationToken ct = default)

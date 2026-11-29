@@ -51,7 +51,7 @@ namespace streaming_app_Gestion.Categories.Controllers
             {
                 var category = await _categoriesService.CreateCategoryAsync(categoryCreateDto, ct);
 
-                return CreatedAtAction(nameof(CategoriesID), new { id = category.IdCategory }, category);
+                return CreatedAtAction(nameof(CategoriesID), new { id = category.CategoryId }, category);
             }
             //Si hay un error de argumento, devuelve un BadRequest con el mensaje de error
             catch (ArgumentException ex)

@@ -1,4 +1,4 @@
-﻿namespace streaming_app_Gestion.Image.Service
+﻿namespace streaming_app_Gestion.Images.Service
 {
     public class ImageService
     {

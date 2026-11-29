@@ -16,3 +16,6 @@
 # .NET
 project.lock.json
 *.nupkg
+
+.Claude
+.CLAUDE

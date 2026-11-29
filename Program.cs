@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using streaming_app_Gestion;
 using streaming_app_Gestion.Categories.Repository;
 using streaming_app_Gestion.Categories.Service;
+using streaming_app_Gestion.Statuses.Repository;
+using streaming_app_Gestion.Statuses.Service;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +19,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IStatusRepository, StatusRepository>();
+builder.Services.AddScoped<IStatusService, StatusService>();
 
 
 var app = builder.Build();

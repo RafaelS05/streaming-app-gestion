@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using streaming_app_Gestion.Categories.Model;
 using streaming_app_Gestion.ErrorHandler.Model;
-using streaming_app_Gestion.Image.Model;
+using streaming_app_Gestion.Images.Model;
 using streaming_app_Gestion.Movies.Model;
 using streaming_app_Gestion.Reviews.Model;
 using streaming_app_Gestion.Series.Model;
@@ -29,6 +29,23 @@ namespace streaming_app_Gestion
         //public DbSet<Image> Images { get; set; }
 
         //public DbSet<Subscription> Subscriptions { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Movie -> Status y Movie -> Category -> Status forman dos caminos de cascada hacia Movie;
+            // SQL Server los rechaza, así que las FKs hacia Status usan Restrict.
+            modelBuilder.Entity<Movie>()
+                .HasOne(m => m.Status).WithMany()
+                .HasForeignKey(m => m.statusId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Category>()
+                .HasOne(c => c.Status).WithMany()
+                .HasForeignKey(c => c.statusId)
+                .OnDelete(DeleteBehavior.Restrict);
+        }
 
     }
 }

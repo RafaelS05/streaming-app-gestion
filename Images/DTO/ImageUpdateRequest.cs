@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace streaming_app_Gestion.Image.DTO
+namespace streaming_app_Gestion.Images.DTO
 {
     public class ImageUpdateRequest
     {

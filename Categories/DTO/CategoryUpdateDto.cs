@@ -10,5 +10,7 @@ namespace streaming_app_Gestion.Categories.DTO
 
         [MaxLength(255)]
         public string Description { get; set; } = string.Empty;
+
+        public int StatusId { get; set; }
     }
 }

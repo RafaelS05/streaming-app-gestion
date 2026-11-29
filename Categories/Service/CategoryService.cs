@@ -32,7 +32,8 @@ namespace streaming_app_Gestion.Categories.Service
             var category = new Category
             {
                 nameCategory = categoryCreateDto.Name,
-                descriptionCategory = categoryCreateDto.Description
+                descriptionCategory = categoryCreateDto.Description,
+                statusId = categoryCreateDto.StatusId
             };
             await _categoryRepository.AddCategoryAsync(category, ct);
             await _context.SaveChangesAsync(ct);
@@ -70,9 +71,10 @@ namespace streaming_app_Gestion.Categories.Service
         {
             return new CategoryResponseDto
             {
-                IdCategory = category.IdCategory,
+                CategoryId = category.categoryId,
                 Name = category.nameCategory,
-                Description = category.descriptionCategory
+                Description = category.descriptionCategory,
+                StatusId = category.statusId
             };
         }
     }

@@ -1,8 +1,11 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace streaming_app_Gestion.Statuses.DTO
 {
     public class StatusUpdateDto
     {
-        public int IdStatus { get; set; }
-        public string StatusName { get; set; } = string.Empty;
+        [Required]
+        [MaxLength(50)]
+        public string Name { get; set; } = string.Empty;
     }
 }
