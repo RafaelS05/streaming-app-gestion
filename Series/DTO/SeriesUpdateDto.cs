@@ -20,10 +20,10 @@ namespace streaming_app_Gestion.Series.DTO
 
         [Required]
         [Range(1, int.MaxValue)]
-        public int IdCategory { get; set; }
+        public int CategoryId { get; set; }
 
         [Required]
         [Range(1, int.MaxValue)]
-        public int IdStatues { get; set; }
+        public int StatusId { get; set; }
     }
 }

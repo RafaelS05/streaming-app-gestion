@@ -7,13 +7,13 @@ namespace streaming_app_Gestion.Series.DTO
         public string SerieDescription { get; set; } = string.Empty;
         public DateOnly SerieReleaseDate { get; set; }
 
-        public int IdImage { get; set; }
+        public int ImageId { get; set; }
         public string ImageUrl { get; set; } = string.Empty;
 
-        public int IdCategory { get; set; }
+        public int CategoryId { get; set; }
         public string CategoryName { get; set; } = string.Empty;
 
-        public int IdStatues { get; set; }
+        public int StatusId { get; set; }
         public string StatusName { get; set; } = string.Empty;
     }
 }

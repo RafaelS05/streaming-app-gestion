@@ -12,18 +12,13 @@ namespace streaming_app_Gestion.Movies.DTO
         [MaxLength(1000)]
         public string MovieDescription { get; set; } = string.Empty;
 
-        [Required]
         public DateOnly MovieReleaseDate { get; set; }
 
         [Required]
-        public IFormFile ImageFile { get; set; } = null!;
+        public string ImageFile { get; set; } = null!;
 
-        [Required]
-        [Range(1, int.MaxValue)]
-        public int IdCategory { get; set; }
+        public int CategoryId { get; set; }
 
-        [Required]
-        [Range(1, int.MaxValue)]
-        public int IdStatues { get; set; }
+        public int StatusId { get; set; }
     }
 }
